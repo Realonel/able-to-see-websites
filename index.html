@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReelForge — Type the edit. Ship the reel.</title>
+  <meta name="description" content="ReelForge is an MCP server for Claude that turns one raw clip into a finished short-form reel: pauses cut, captions burned, word plates and labels animated, sound mixed, camera moved — all on your own machine.">
+  <meta name="theme-color" content="#0B0B0D">
+  <meta property="og:title" content="ReelForge — Type the edit. Ship the reel.">
+  <meta property="og:description" content="An MCP server that edits video inside Claude. Five layers, nine skills, runs locally.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E8FF47'/%3E%3Cpath d='M9 8h5l7 16h-5z' fill='%230B0B0D'/%3E%3Cpath d='M18 8h5l-3.6 8.2z' fill='%230B0B0D' opacity='.55'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"><i></i></div>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ReelForge home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#E8FF47"/><path d="M9 8h5l7 16h-5z" fill="#0B0B0D"/><path d="M18 8h5l-3.6 8.2z" fill="#0B0B0D" opacity=".55"/></svg>
+        <span>ReelForge</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Sections">
+        <a href="#layers">Layers</a>
+        <a href="#how">How it works</a>
+        <a href="#skills">Skills</a>
+        <a href="#styles">Custom styles</a>
+        <a href="#install">Install</a>
+        <a class="nav-cta" href="#install">Install in Claude</a>
+      </nav>
+      <a class="btn btn-sm btn-primary header-cta" href="#install">Install in Claude</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> MCP server &middot; Claude &middot; runs locally</p>
+          <h1 class="display">Type the edit.<br><span class="hl-swipe">Ship the reel.</span></h1>
+          <p class="lede">ReelForge plugs into Claude and edits your video for real. One raw clip becomes a finished 9:16 reel — pauses cut, captions burned, word plates and labels animated, sound mixed, camera moved. All on your machine.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#install">Install in Claude
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#skills">Explore the 9 skills</a>
+          </div>
+          <ul class="hero-stats">
+            <li><b>12</b><span>MCP tools</span></li>
+            <li><b>9</b><span>reel skills</span></li>
+            <li><b>5</b><span>editing passes</span></li>
+            <li><b>0</b><span>API keys</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="reel" id="heroReel">
+              <div class="reel-bg"></div>
+              <div class="reel-orb orb-a"></div>
+              <div class="reel-orb orb-b"></div>
+              <div class="reel-stripes"></div>
+              <div class="reel-plate" id="reelPlate"><span id="reelPlateText">GROW</span></div>
+              <div class="reel-bar" id="reelBar"></div>
+              <div class="reel-label" id="reelLabel">gold-hour type</div>
+              <div class="reel-caption" id="reelCaption"><span>GROW</span> <span>WITH</span> <span>EVERY</span> <span>POST</span></div>
+              <div class="reel-progress"><i></i></div>
+              <div class="reel-meta"><span id="reelSkillName">AURORA</span><span>9:16 &middot; 00:07</span></div>
+            </div>
+          </div>
+
+          <div class="hero-chips">
+            <span class="chip chip-cut"><b>01</b> Cut &middot; −4.2s</span>
+            <span class="chip chip-type"><b>02</b> Type &middot; karaoke</span>
+            <span class="chip chip-motion"><b>03</b> Motion &middot; 6 plates</span>
+            <span class="chip chip-sound"><b>04</b> Sound &middot; 5 cues</span>
+            <span class="chip chip-camera"><b>05</b> Camera &middot; slow zoom</span>
+          </div>
+
+          <div class="layer-strip">
+            <div class="strip-row"><b>V1</b><div class="strip-track"><i style="--a:0;--w:.30"></i><i style="--a:.33;--w:.30"></i><i style="--a:.66;--w:.34"></i></div></div>
+            <div class="strip-row"><b>CAP</b><div class="strip-track"><i class="alt" style="--a:.02;--w:.2"></i><i class="alt" style="--a:.24;--w:.18"></i><i class="alt" style="--a:.45;--w:.2"></i><i class="alt" style="--a:.68;--w:.16"></i><i class="alt" style="--a:.87;--w:.11"></i></div></div>
+            <div class="strip-row"><b>GFX</b><div class="strip-track"><i class="warm" style="--a:.02;--w:.26"></i><i class="warm" style="--a:.36;--w:.24"></i><i class="warm" style="--a:.68;--w:.26"></i></div></div>
+            <div class="strip-row"><b>SFX</b><div class="strip-track"><i class="tiny" style="--a:.00;--w:.03"></i><i class="tiny" style="--a:.32;--w:.03"></i><i class="tiny" style="--a:.64;--w:.03"></i><i class="tiny" style="--a:.90;--w:.03"></i></div></div>
+            <div class="strip-row"><b>MUS</b><div class="strip-track"><i class="music" style="--a:.00;--w:1"></i></div></div>
+            <span class="strip-playhead"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Cut pauses</span><i></i><span>Word-by-word captions</span><i></i><span>Karaoke highlight</span><i></i><span>Giant word plates</span><i></i><span>Lower-third labels</span><i></i><span>Whoosh &middot; pop &middot; impact</span><i></i><span>Music bed with ducking</span><i></i><span>Blurred 9:16 reframe</span><i></i><span>Camera moves</span><i></i><span>Colour looks</span><i></i>
+          <span>Cut pauses</span><i></i><span>Word-by-word captions</span><i></i><span>Karaoke highlight</span><i></i><span>Giant word plates</span><i></i><span>Lower-third labels</span><i></i><span>Whoosh &middot; pop &middot; impact</span><i></i><span>Music bed with ducking</span><i></i><span>Blurred 9:16 reframe</span><i></i><span>Camera moves</span><i></i><span>Colour looks</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYERS -->
+    <section class="section" id="layers">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="dot"></span> Five layers</p>
+          <h2 class="display-2">Every reel gets the same five passes.</h2>
+          <p class="section-lede">Ask in plain English. Claude calls the tools; ReelForge does the edit a short-form editor would — no timeline to drag.</p>
+        </div>
+
+        <div class="layers-grid">
+          <article class="layer-card layer-feature reveal">
+            <div class="layer-visual visual-cut" aria-hidden="true">
+              <div class="cut-row"><i class="c1"></i><i class="c-gap"></i><i class="c2"></i><i class="c-gap"></i><i class="c3"></i></div>
+              <div class="cut-meta"><span>silence −35 dB</span><em>−4.2s</em></div>
+            </div>
+            <div class="layer-body">
+              <div class="layer-top"><span class="layer-num">01</span><h3>Cut</h3></div>
+              <p>Silence detection finds dead air to your threshold and trims it out with the speech edges padded, keeping audio and video in sync.</p>
+              <ul class="layer-tags"><li>silencedetect</li><li>jump cuts</li><li>threshold + padding</li></ul>
+            </div>
+          </article>
+
+          <article class="layer-card reveal">
+            <div class="layer-visual visual-type" aria-hidden="true">
+              <div class="type-sample"><span>TYPE</span><i></i></div>
+              <div class="type-chips"><span>word</span><span>karaoke</span><span>phrase</span></div>
+            </div>
+            <div class="layer-body">
+              <div class="layer-top"><span class="layer-num">02</span><h3>Type</h3></div>
+              <p>Captions in word, karaoke or phrase mode — Anton, Bebas Neue, Archivo Black, Space Grotesk or Inter, on outline, box or colour-plate styles.</p>
+              <ul class="layer-tags"><li>5 fonts</li><li>3 caption modes</li><li>auto-fit sizing</li></ul>
+            </div>
+          </article>
+
+          <article class="layer-card reveal">
+            <div class="layer-visual visual-motion" aria-hidden="true">
+              <div class="motion-stage">
+                <div class="motion-plate"><span>NOW</span></div>
+                <div class="motion-bar"></div>
+                <div class="motion-label">lower third</div>
+              </div>
+            </div>
+            <div class="layer-body">
+              <div class="layer-top"><span class="layer-num">03</span><h3>Motion</h3></div>
+              <p>Giant display word plates and sliding lower-third labels, timed to your transcript with pop-in transforms and accent bars.</p>
+              <ul class="layer-tags"><li>word plates</li><li>lower-third labels</li><li>accent bars</li></ul>
+            </div>
+          </article>
+
+          <article class="layer-card reveal">
+            <div class="layer-visual visual-sound" aria-hidden="true">
+              <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="sound-cues"><span>whoosh</span><span>pop</span><span>impact</span><span>riser</span><span>blip</span></div>
+            </div>
+            <div class="layer-body">
+              <div class="layer-top"><span class="layer-num">04</span><h3>Sound</h3></div>
+              <p>Synthesised whooshes, pops, impacts and risers land on cuts and big words. Add a music track and it loops to length, fades, and ducks under your voice.</p>
+              <ul class="layer-tags"><li>5 built-in effects</li><li>music bed + ducking</li><li>loudness limiter</li></ul>
+            </div>
+          </article>
+
+          <article class="layer-card reveal">
+            <div class="layer-visual visual-camera" aria-hidden="true">
+              <div class="camera-frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="camera-inner"></div></div>
+              <div class="camera-moves"><span>slow-zoom</span><span>punch</span><span>handheld</span><span>shake</span></div>
+            </div>
+            <div class="layer-body">
+              <div class="layer-top"><span class="layer-num">05</span><h3>Camera</h3></div>
+              <p>Slow push-ins, beat punches, handheld drift or shake — with a colour look and an automatic blurred-background reframe to 9:16 (or 1:1, 4:5, 16:9).</p>
+              <ul class="layer-tags"><li>5 camera moves</li><li>9 colour looks</li><li>blur pad or crop</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZERO BAND -->
+    <section class="zero-band" aria-label="What ReelForge asks of you">
+      <div class="container zero-grid reveal">
+        <p class="zero-title">The bill<br>for all of this.</p>
+        <ul class="zero-list">
+          <li><b>0</b><span>accounts</span></li>
+          <li><b>0</b><span>API keys</span></li>
+          <li><b>0</b><span>uploads</span></li>
+          <li><b>0</b><span>cloud minutes</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="dot"></span> How it works</p>
+          <h2 class="display-2">One prompt. Five passes. Done.</h2>
+          <p class="section-lede">Claude writes the call. The server pipelines ffmpeg, builds the caption file and mixes the audio, then hands back the finished file and a report of exactly what it did.</p>
+        </div>
+
+        <div class="editor reveal" id="editor">
+          <div class="editor-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="editor-title">reelforge &mdash; run_skill</span>
+            <button class="ghost-btn" id="replayBtn" type="button">Replay
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="editor-body">
+            <div class="chat">
+              <div class="msg msg-user">Make this an <b>aurora</b> reel — cut the pauses, add captions and labels, and mix my intro track.</div>
+              <div class="msg msg-tool"><code>run_skill</code><span>{ input: <em>"clip.mp4"</em>, skill: <em>"aurora"</em>, music: <em>"intro.mp3"</em> }</span></div>
+              <ul class="steps" id="steps">
+                <li><i class="tick"></i><span class="step-text">Analyzing clip</span><em>12.0s &middot; 720&times;1280 &middot; 30fps</em></li>
+                <li><i class="tick"></i><span class="step-text">Finding silent pauses</span><em>2 gaps &middot; −35 dB</em></li>
+                <li><i class="tick"></i><span class="step-text">Cutting pauses</span><em>−4.2s &rarr; 7.8s</em></li>
+                <li><i class="tick"></i><span class="step-text">Transcribing</span><em>38 words &middot; local Whisper</em></li>
+                <li><i class="tick"></i><span class="step-text">Burning type</span><em>4 captions &middot; 3 plates &middot; 2 labels</em></li>
+                <li><i class="tick"></i><span class="step-text">Mixing sound</span><em>5 SFX cues &middot; music bed</em></li>
+                <li><i class="tick"></i><span class="step-text">Writing reel</span><em>clip.aurora.mp4</em></li>
+              </ul>
+              <div class="editor-done" id="editorDone">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Done. <b>clip.aurora.mp4</b> &mdash; 1080&times;1920, 7.8s</span>
+              </div>
+            </div>
+            <div class="timeline" aria-label="Timeline preview">
+              <div class="tl-ruler"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span></div>
+              <div class="tl-row" data-track="0"><span class="tl-label">V1</span><div class="tl-track"><i class="blk v" style="--a:0;--w:.30"></i><i class="blk v" style="--a:.33;--w:.30"></i><i class="blk v" style="--a:.66;--w:.34"></i></div></div>
+              <div class="tl-row" data-track="2"><span class="tl-label">CAP</span><div class="tl-track"><i class="blk cap" style="--a:.02;--w:.19"></i><i class="blk cap" style="--a:.23;--w:.16"></i><i class="blk cap" style="--a:.41;--w:.19"></i><i class="blk cap" style="--a:.62;--w:.16"></i><i class="blk cap" style="--a:.80;--w:.17"></i></div></div>
+              <div class="tl-row" data-track="4"><span class="tl-label">GFX</span><div class="tl-track"><i class="blk gfx" style="--a:.02;--w:.27"></i><i class="blk gfx" style="--a:.36;--w:.25"></i><i class="blk gfx" style="--a:.68;--w:.27"></i></div></div>
+              <div class="tl-row" data-track="5"><span class="tl-label">SFX</span><div class="tl-track"><i class="blk sfx" style="--a:0;--w:.035"></i><i class="blk sfx" style="--a:.31;--w:.035"></i><i class="blk sfx" style="--a:.64;--w:.035"></i><i class="blk sfx" style="--a:.89;--w:.035"></i></div></div>
+              <div class="tl-row" data-track="5"><span class="tl-label">MUS</span><div class="tl-track"><i class="blk mus" style="--a:0;--w:1"></i></div></div>
+              <span class="tl-playhead" id="tlPlayhead"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section section-tint" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="dot"></span> Nine skills</p>
+          <h2 class="display-2">Pick a style. Or make your own.</h2>
+          <p class="section-lede">Each skill is a recipe: palette, caption mode and fonts, display plate, colour look, camera move and sound set. Same pipeline underneath.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal" style="--poster-bg:#0B0B0F;--plate-bg:#111114;--plate-fg:#F5F1E8;--bar:#FFD400;--cap-bg:#111114;--cap-fg:#FFFFFF;--cap-hl:#FFD400;--tag-fg:#0B0B0F;--tag-bg:#FFD400;--disp:'Archivo Black',sans-serif;--cap-font:'Anton',sans-serif;--cap-size:1.15rem">
+            <div class="skill-poster">
+              <span class="poster-tag">9:16</span>
+              <div class="poster-plate"><span>STOP</span></div>
+              <i class="poster-bar"></i>
+              <div class="poster-caption"><span>HOOK</span></div>
+            </div>
+            <div class="skill-info">
+              <div class="skill-top"><h3>Billboard</h3><span class="skill-num">01</span></div>
+              <p>Giant word plates, hard punch-ins, single-word captions.</p>
+              <ul class="skill-meta"><li>Word &middot; Anton</li><li>Punch</li><li>Clean</li></ul>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" style="--poster-bg:#0E1116;--plate-bg:#0E1116;--plate-fg:#FFFFFF;--bar:#35E0A1;--cap-bg:#0E1116;--cap-fg:#FFFFFF;--cap-hl:#35E0A1;--tag-fg:#0E1116;--tag-bg:#35E0A1;--disp:'Bebas Neue',sans-serif;--cap-font:'Inter',sans-serif;--cap-size:.86rem">
+            <div class="skill-poster">
+              <span class="poster-tag">9:16</span>
+              <div class="poster-plate"><span>WAIT</span></div>
+              <i class="poster-bar"></i>
+              <div class="poster-caption"><span>here&rsquo;s the trick</span></div>
+            </div>
+            <div class="skill-info">
+              <div class="skill-top"><h3>Layercut</h3><span class="skill-num">02</span></div>
+              <p>Mint lower-thirds, phrase captions, clean push-ins.</p>
+              <ul class="skill-meta"><li>Phrase &middot; Inter</li><li>Slow zoom</li><li>Cool</li></ul>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" style="--poster-bg:#0D0B1F;--plate-bg:#2A2154;--plate-fg:#EDEBFF;--bar:#B49CFF;--cap-bg:#1B1536;--cap-fg:#EDEBFF;--cap-hl:#B49CFF;--tag-fg:#0D0B1F;--tag-bg:#B49CFF;--disp:'Archivo Black',sans-serif;--cap-font:'Space Grotesk',sans-serif;--cap-size:.92rem">
+            <div class="skill-poster">
+              <span class="poster-tag">9:16</span>
+              <div class="poster-plate"><span>DREAM</span></div>
+              <i class="poster-bar"></i>
+              <div class="poster-caption"><span>make it</span> <b>move</b></div>
+            </div>
+            <div class="skill-info">
+              <div class="skill-top"><h3>Spiral</h3><span class="skill-num">03</span></div>
+              <p>Violet plates, karaoke captions, soft push-in.</p>
+              <ul class="skill-meta"><li>Karaoke &middot; Space Grotesk</li><li>Slow zoom</li><li>Violet</li></ul>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" style="--poster-bg:#EFE7D6;--plate-bg:#EFE7D6;--plate-fg:#14120E;--bar:#E4572E;--cap-bg:#EFE7D6;--cap-fg:#14120E;--cap-hl:#E4572E;--tag-fg:#FFF7E8;--tag-bg:#2F5D8A;--disp:'Bebas Neue',sans-serif;--cap-font:'Inter',sans-serif;--cap-size:.88rem">
+            <div class="skill-poster">
+              <span class="poster-tag">9:16</span>
+              <div class="poster-plate"><span>STORY</span></div>
+              <i class="poster-bar"></i>
+              <div class="poster-caption"><span>what</span> <b>really</b> <span>happened</span></div>
+            </div>
+            <div class="skill-info">
+              <div class="skill-top"><h3>Vox Collage</h3><span class="skill-num">04</span></div>
+              <p>Paper-cream story cards, no camera moves, no cuts.</p>
+              <ul class="skill-meta"><li>Phrase &middot; Inter</li><li>None</li><li>Paper</li></ul>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" style="--poster-bg:#050914;--plate-bg:#050914;--plate-fg:#3B7BFF;--bar:#6FA0FF;--cap-bg:#050914;--cap-fg:#EAF1FF;--cap-hl:#3B7BFF;--tag-fg:#050914;--tag-bg:#3B7BFF;--disp:'Archivo Black',sans-serif;--cap-font:'Anton',sans-serif;--cap-size:1.25rem">
+            <div class="skill-poster">
+              <span class="poster-tag">9:16</span>
+              <div class="poster-plate"><span>RUN</span></div>
+              <i class="poster-bar"></i>
+              <div class="poster-caption"><span>FASTER</span></div>
+            </div>
+            <div class="skill-info">
+              <div class="skill-top"><h3>Eclipse</h3><span class="skill-num">05</span></div>
+              <p>Electric blue type, hard punch-ins, bold captions.</p>
+              <ul class="skill-meta"><li>Word &middot; Anton</li><li>Punch</li><li>High contrast</li></ul>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" style="--poster-bg:#F7F1E3;--plate-bg:#F2B33D;--plate-fg:#1E1B16;--bar:#3E7C59;--cap-bg:#F7F1E3;--cap-fg:#1E1B16;--cap-hl:#F2B33D;--tag-fg:#FFF9EC;--tag-bg:#3E7C59;--disp:'Bebas Neue',sans-serif;--cap-font:'Space Grotesk',sans-serif;--cap-size:.84rem">
+            <div class="skill-poster">
+              <span class="poster-tag">9:16</span>
+              <div class="poster-plate"><span>HOW</span></div>
+              <i class="poster-bar"></i>
+              <div class="poster-caption"><span>it actually</span> <b>works</b></div>
+            </div>
+            <div class="skill-info">
+              <div class="skill-top"><h3>Explainer</h3><span class="skill-num">06</span></div>
+              <p>Cream paper board, step labels, calm pacing.</p>
+              <ul class="skill-meta"><li>Phrase &middot; Space Grotesk</li><li>Slow zoom</li><li>Paper</li></ul>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" style="--poster-bg:#2A0A12;--plate-bg:#3A0D18;--plate-fg:#F4E3C8;--bar:#D8A24A;--cap-bg:#3A0D18;--cap-fg:#F4E3C8;--cap-hl:#D8A24A;--tag-fg:#2A0A12;--tag-bg:#D8A24A;--disp:'Archivo Black',sans-serif;--cap-font:'Anton',sans-serif;--cap-size:1.2rem">
+            <div class="skill-poster">
+              <span class="poster-tag">9:16</span>
+              <div class="poster-plate"><span>EARN</span></div>
+              <i class="poster-bar"></i>
+              <div class="poster-caption"><span>MORE</span></div>
+            </div>
+            <div class="skill-info">
+              <div class="skill-top"><h3>Wine</h3><span class="skill-num">07</span></div>
+              <p>Wine-red studio, gold accents, single-word captions.</p>
+              <ul class="skill-meta"><li>Word &middot; Anton</li><li>Handheld</li><li>Wine</li></ul>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" style="--poster-bg:#0A1014;--plate-bg:#0E1A1E;--plate-fg:#E8C468;--bar:#FAF3E3;--cap-bg:#0E1A1E;--cap-fg:#FAF3E3;--cap-hl:#E8C468;--tag-fg:#0A1014;--tag-bg:#E8C468;--disp:'Archivo Black',sans-serif;--cap-font:'Anton',sans-serif;--cap-size:1.12rem">
+            <div class="skill-poster">
+              <span class="poster-tag">9:16</span>
+              <div class="poster-plate"><span>GROW</span></div>
+              <i class="poster-bar"></i>
+              <div class="poster-caption"><span>GOLD</span> <b>HOUR</b></div>
+            </div>
+            <div class="skill-info">
+              <div class="skill-top"><h3>Aurora</h3><span class="skill-num">08</span></div>
+              <p>Gold word plates, gold karaoke captions, warm grade.</p>
+              <ul class="skill-meta"><li>Karaoke &middot; Anton</li><li>Slow zoom</li><li>Warm gold</li></ul>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" style="--poster-bg:#120A24;--plate-bg:#FF3D9A;--plate-fg:#2EE6FF;--bar:#FFF3D6;--cap-bg:#FF3D9A;--cap-fg:#FFF3D6;--cap-hl:#2EE6FF;--tag-fg:#120A24;--tag-bg:#2EE6FF;--disp:'Bebas Neue',sans-serif;--cap-font:'Bebas Neue',sans-serif;--cap-size:1.5rem">
+            <div class="skill-poster">
+              <span class="poster-tag">9:16</span>
+              <div class="poster-plate"><span>NEON</span></div>
+              <i class="poster-bar"></i>
+              <div class="poster-caption"><span>1986</span></div>
+            </div>
+            <div class="skill-info">
+              <div class="skill-top"><h3>Retro</h3><span class="skill-num">09</span></div>
+              <p>Grain, neon pink and cyan, 80s poster energy.</p>
+              <ul class="skill-meta"><li>Word &middot; Bebas Neue</li><li>Shake</li><li>Retro</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM STYLES -->
+    <section class="section" id="styles">
+      <div class="container styles-grid">
+        <div class="styles-copy reveal">
+          <p class="eyebrow"><span class="dot"></span> Custom styles</p>
+          <h2 class="display-2">Their reel.<br>Your footage.</h2>
+          <p class="section-lede">Like a creator&rsquo;s edit? Describe the style once — caption rhythm, colours, display font, camera energy — and Claude saves it as a profile with <code>save_style_profile</code>. After that it&rsquo;s a skill like any other.</p>
+          <ol class="style-steps">
+            <li><span>1</span><div><h3>Describe it</h3><p>Caption mode and font, accent and plate colours, camera move, look. Start from any built-in skill.</p></div></li>
+            <li><span>2</span><div><h3>Save it</h3><p>Stored as a small JSON file in <code>mcp-server/skills/</code>. No accounts, no cloud, no scraping.</p></div></li>
+            <li><span>3</span><div><h3>Use it by name</h3><p><code>run_skill { skill: "their-style" }</code> — every clip from then on gets that look.</p></div></li>
+          </ol>
+          <div class="code-wrap">
+            <pre><code>save_style_profile {
+  "name": "their-style",
+  "base_skill": "aurora",
+  "accent": "#FF5500",
+  "caption_mode": "word",
+  "caption_font": "Anton",
+  "camera": "punch"
+}</code></pre>
+            <button class="copy-btn" type="button" data-copy>Copy</button>
+          </div>
+        </div>
+
+        <div class="styles-visual reveal" aria-hidden="true">
+          <div class="profile-card">
+            <div class="profile-top">
+              <span class="profile-kicker">style profile</span>
+              <span class="profile-badge">custom</span>
+            </div>
+            <h3 class="profile-name">their-style</h3>
+            <p class="profile-base">based on Aurora</p>
+            <div class="profile-block">
+              <span class="profile-label">palette</span>
+              <div class="swatches"><i style="background:#FF5500"></i><i style="background:#FAF3E3"></i><i style="background:#0E1A1E"></i><i style="background:#E8C468"></i></div>
+            </div>
+            <div class="profile-block">
+              <span class="profile-label">caption sample</span>
+              <div class="profile-sample"><span>STOP</span> <b>SCROLLING</b></div>
+            </div>
+            <div class="profile-chips">
+              <span>word mode</span><span>Anton</span><span>punch</span><span>cut pauses on</span>
+            </div>
+            <div class="profile-foot">
+              <code>mcp-server/skills/their-style.json</code>
+            </div>
+          </div>
+          <div class="profile-shadow-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRIEF -->
+    <section class="section section-tint" id="brief">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="dot"></span> The brief</p>
+          <h2 class="display-2">Three ways to tell it what to make.</h2>
+        </div>
+        <div class="tabs reveal" data-tabs="brief">
+          <div class="tab-list" role="tablist" aria-label="Ways to brief ReelForge">
+            <button class="tab-btn is-active" type="button" role="tab" id="tab-brief-english" aria-controls="panel-brief-english" aria-selected="true" data-tab="brief-english">Plain English</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-brief-json" aria-controls="panel-brief-json" aria-selected="false" tabindex="-1" data-tab="brief-json">A JSON call</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-brief-tools" aria-controls="panel-brief-tools" aria-selected="false" tabindex="-1" data-tab="brief-tools">The 12 MCP tools</button>
+          </div>
+
+          <div class="tab-panel is-active" role="tabpanel" id="panel-brief-english" aria-labelledby="tab-brief-english" data-panel="brief-english">
+            <div class="prompt-card">
+              <span class="prompt-mark" aria-hidden="true">&ldquo;</span>
+              <p>Take <code>./clip.mp4</code> and make it a 9:16 <b>aurora</b> reel. Cut the pauses, keep captions and labels, mix my track <code>./intro.mp3</code>, and save it as <code>reel-01.mp4</code>.</p>
+            </div>
+            <p class="tab-note">Claude chooses the tools, calls <code>run_skill</code>, and reports what it applied — layers, counts, duration and the output path.</p>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-brief-json" aria-labelledby="tab-brief-json" data-panel="brief-json" hidden>
+            <div class="code-wrap">
+              <pre><code>run_skill {
+  "input_path": "./clip.mp4",
+  "skill": "aurora",
+  "music_path": "./intro.mp3",
+  "output_path": "./reel-01.mp4",
+  "aspect": "9:16",
+  "cut_silences": true,
+  "caption_mode": "karaoke",
+  "camera": "slow-zoom",
+  "look": "warm-gold"
+}</code></pre>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <p class="tab-note">Every field except <code>input_path</code> is optional — omit them and the skill&rsquo;s own recipe is used.</p>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-brief-tools" aria-labelledby="tab-brief-tools" data-panel="brief-tools" hidden>
+            <ul class="tool-grid">
+              <li><code>list_skills</code><span>See the 9 presets and your saved styles.</span></li>
+              <li><code>list_guides</code><span>Browse the bundled editing guides.</span></li>
+              <li><code>get_guide</code><span>Read a guide by id while editing.</span></li>
+              <li><code>analyze_video</code><span>Duration, resolution, audio, silent gaps, cut plan.</span></li>
+              <li><code>cut_silences</code><span>Trim pauses into a jump-cut clip.</span></li>
+              <li><code>transcribe_video</code><span>Word-level timestamps with local Whisper.</span></li>
+              <li><code>add_captions</code><span>Burn word, karaoke or phrase captions.</span></li>
+              <li><code>add_graphics</code><span>Word plates and lower-third labels.</span></li>
+              <li><code>camera_and_look</code><span>Camera move, colour look, aspect reframe.</span></li>
+              <li><code>add_sound</code><span>Sound effects and a ducked music bed.</span></li>
+              <li><code>run_skill</code><span>Full pipeline in one call.</span></li>
+              <li><code>save_style_profile</code><span>Save a custom style to reuse by name.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="dot"></span> Install</p>
+          <h2 class="display-2">Up and running in two minutes.</h2>
+          <p class="section-lede">ReelForge is a local stdio MCP server. No keys, no port, no cloud — your footage and your outputs stay in your own folders.</p>
+        </div>
+
+        <div class="install-steps">
+          <div class="install-step reveal">
+            <div class="step-head"><span class="step-num">1</span><h3>Install the server</h3></div>
+            <div class="code-wrap">
+              <pre><code>cd mcp-server
+npm install
+
+# optional: local transcription (Whisper)
+python3 -m venv .venv
+.venv/bin/pip install faster-whisper</code></pre>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <p class="tab-note">Node 18+ is the only requirement — ffmpeg and ffprobe ship as npm packages. If npm skips install scripts on your machine, run <code>node node_modules/ffmpeg-static/install.js</code>.</p>
+          </div>
+
+          <div class="install-step reveal">
+            <div class="step-head"><span class="step-num">2</span><h3>Connect it to your AI client</h3></div>
+            <div class="tabs" data-tabs="install">
+              <div class="tab-list" role="tablist" aria-label="Install targets">
+                <button class="tab-btn is-active" type="button" role="tab" id="tab-install-code" aria-controls="panel-install-code" aria-selected="true" data-tab="install-code">Claude Code</button>
+                <button class="tab-btn" type="button" role="tab" id="tab-install-desktop" aria-controls="panel-install-desktop" aria-selected="false" tabindex="-1" data-tab="install-desktop">Claude Desktop</button>
+                <button class="tab-btn" type="button" role="tab" id="tab-install-codex" aria-controls="panel-install-codex" aria-selected="false" tabindex="-1" data-tab="install-codex">Codex / ChatGPT</button>
+              </div>
+              <div class="tab-panel is-active" role="tabpanel" id="panel-install-code" aria-labelledby="tab-install-code" data-panel="install-code">
+                <div class="code-wrap">
+                  <pre><code>claude mcp add reelforge -- node /absolute/path/to/reelforge/mcp-server/src/index.js</code></pre>
+                  <button class="copy-btn" type="button" data-copy>Copy</button>
+                </div>
+                <p class="tab-note">Run it from your project folder. Then start Claude Code and ask for a reel.</p>
+              </div>
+              <div class="tab-panel" role="tabpanel" id="panel-install-desktop" aria-labelledby="tab-install-desktop" data-panel="install-desktop" hidden>
+                <div class="code-wrap">
+                  <pre><code>{
+  "mcpServers": {
+    "reelforge": {
+      "command": "node",
+      "args": ["/absolute/path/to/reelforge/mcp-server/src/index.js"]
+    }
+  }
+}</code></pre>
+                  <button class="copy-btn" type="button" data-copy>Copy</button>
+                </div>
+                <p class="tab-note">Add this to <code>claude_desktop_config.json</code> (Settings &rarr; Developer &rarr; Edit Config) and restart Claude Desktop.</p>
+              </div>
+              <div class="tab-panel" role="tabpanel" id="panel-install-codex" aria-labelledby="tab-install-codex" data-panel="install-codex" hidden>
+                <div class="code-wrap">
+                  <pre><code>[mcp_servers.reelforge]
+command = "node"
+args = ["/absolute/path/to/reelforge/mcp-server/src/index.js"]</code></pre>
+                  <button class="copy-btn" type="button" data-copy>Copy</button>
+                </div>
+                <p class="tab-note">Add this to <code>~/.codex/config.toml</code> and restart Codex. Any MCP client that can run a stdio server will work the same way.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="install-step reveal">
+            <div class="step-head"><span class="step-num">3</span><h3>Ask for a reel</h3></div>
+            <div class="prompt-card prompt-card-small">
+              <span class="prompt-mark" aria-hidden="true">&ldquo;</span>
+              <p>Make <code>./clip.mp4</code> into an aurora reel — cut the pauses, add captions and labels, and tell me what you changed.</p>
+            </div>
+            <p class="tab-note">Your reel lands next to the input as <code>clip.aurora.mp4</code>. The first transcription downloads a local Whisper model once, then it works offline.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-tint" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="dot"></span> Questions</p>
+          <h2 class="display-2">Before you ask.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Does my footage leave my machine?</summary>
+            <p>No. The server runs locally on stdio and shells out to a bundled ffmpeg. The only download is the Whisper model on first transcription.</p>
+          </details>
+          <details>
+            <summary>Do I need an API key?</summary>
+            <p>No. You need an MCP-capable AI client — Claude Code, Claude Desktop or Codex — and Node 18+. ReelForge itself has no accounts and no keys.</p>
+          </details>
+          <details>
+            <summary>What if I already have a transcript or subtitles?</summary>
+            <p>Pass words or an <code>.srt</code> file to <code>add_captions</code>, <code>add_graphics</code> or <code>run_skill</code>. Timings are remapped automatically after pauses are cut, so captions stay on the words.</p>
+          </details>
+          <details>
+            <summary>Does it work on landscape clips?</summary>
+            <p>Yes. By default a clip is reframed to 9:16 with a blurred background pad and the footage centred. Use <code>reframe: "crop"</code> to centre-crop instead, or set <code>aspect</code> to <code>16:9</code>, <code>1:1</code>, <code>4:5</code> or <code>source</code>.</p>
+          </details>
+          <details>
+            <summary>What doesn&rsquo;t it do yet?</summary>
+            <p>It doesn&rsquo;t cut you out of your background, so word plates sit on colour plates rather than behind a masked head. It doesn&rsquo;t source b-roll or generate music, and camera moves are whole-frame. Bring your own music track and it handles the rest.</p>
+          </details>
+          <details>
+            <summary>How do I change a preset?</summary>
+            <p>Save a custom profile with <code>save_style_profile</code> on top of any built-in skill, or edit the JSON in <code>mcp-server/skills/</code>. New styles appear in <code>list_skills</code> straight away.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="ReelForge home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#E8FF47"/><path d="M9 8h5l7 16h-5z" fill="#0B0B0D"/><path d="M18 8h5l-3.6 8.2z" fill="#0B0B0D" opacity=".55"/></svg>
+          <span>ReelForge</span>
+        </a>
+        <p>An MCP server that edits video inside Claude. Local by design.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#layers">Layers</a>
+        <a href="#how">How it works</a>
+        <a href="#skills">Skills</a>
+        <a href="#styles">Custom styles</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; <span id="year">2026</span> ReelForge</span>
+      <span>Server lives in <code>mcp-server/</code></span>
+    </div>
+  </footer>
+
+  <script src="app.js?v=6" defer></script>
+</body>
+</html>
